@@ -10,9 +10,6 @@ import { deleteFeedFollowByUserAndURL } from "./lib/db/queries/feed-follows.js";
 import { scrapeFeeds } from "./lib/rss/scrapeFeeds.js";
 import { parseDuration } from "./lib/parseDuration.js";
 import { getPostsForUser } from "./lib/db/queries/posts.js";
-/* =====================
-   Types
-===================== */
 
 export type CommandHandler = (
   cmdName: string,
@@ -26,10 +23,6 @@ export type UserCommandHandler = (
   user: User,
   ...args: string[]
 ) => Promise<void>;
-
-/* =====================
-   Registry helpers
-===================== */
 
 export function registerCommand(
   registry: CommandsRegistry,
@@ -70,10 +63,6 @@ export function middlewareLoggedIn(
     return handler(cmdName, user, ...args);
   };
 }
-
-/* =====================
-   Handlers
-===================== */
 
 export async function handlerLogin(
   cmdName: string,
@@ -125,10 +114,6 @@ export async function handlerRegister(
   console.log(user);
 }
 
-/* =====================
-   Reset handler
-===================== */
-
 export async function handlerReset() {
   try {
     await resetDatabase();
@@ -139,10 +124,6 @@ export async function handlerReset() {
     process.exit(1);
   }
 }
-
-/* =====================
-   Users handler
-===================== */
 
 export async function handlerUsers(
   cmdName: string,
@@ -161,9 +142,6 @@ export async function handlerUsers(
   });
 }
 
-/* =====================
-   Aggregator CLI command
-===================== */
 export async function handlerAgg(
   cmdName: string,
   timeBetweenReqs: string

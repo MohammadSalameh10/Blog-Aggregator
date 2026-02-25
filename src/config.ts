@@ -2,18 +2,10 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
-/* =====================
-   Types
-===================== */
-
 export type Config = {
   dbUrl: string;
   currentUserName?: string;
 };
-
-/* =====================
-   Public functions
-===================== */
 
 export function setUser(userName: string): void {
   const cfg = readConfig();
@@ -27,10 +19,6 @@ export function readConfig(): Config {
   const parsed = JSON.parse(rawData);
   return validateConfig(parsed);
 }
-
-/* =====================
-   Helper functions
-===================== */
 
 function getConfigFilePath(): string {
   return path.join(os.homedir(), ".gatorconfig.json");
